@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>铃兰之剑海外问卷分析报告</title>
+<style>
+:root { --bg:#0f1117; --card:#1a1d27; --card2:#22263a; --text:#e8eaf0; --muted:#93a0b4; --border:#2e3350; --primary:#4a6fa5; --accent:#6dbfb8; --pos:#2a9d8f; --warn:#e9c46a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.6; }
+nav { position:sticky; top:0; z-index:10; display:flex; gap:18px; overflow:auto; padding:12px 20px; background:rgba(15,17,23,.92); border-bottom:1px solid var(--border); backdrop-filter:blur(8px); }
+nav a { color:var(--muted); text-decoration:none; white-space:nowrap; font-size:13px; }
+nav a:hover { color:var(--text); }
+.page { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+.header { margin-bottom:28px; }
+.header h1 { margin:0 0 8px; font-size:28px; }
+.sub { color:var(--muted); font-size:13px; }
+.section { margin:36px 0; }
+.section-title { font-size:19px; color:var(--accent); font-weight:700; border-bottom:1px solid var(--border); padding-bottom:8px; margin-bottom:16px; }
+.subsection-title { font-size:15px; font-weight:700; margin-bottom:10px; }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.card { background:var(--card); border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,.03); }
+.exec-card { background:linear-gradient(135deg,#1a2440 0%,#1a2832 100%); border:1px solid #314567; border-radius:14px; padding:24px; }
+.kpi-val { font-size:30px; font-weight:800; }
+.kpi-lbl { font-size:12px; color:var(--muted); margin-top:2px; }
+.insight-box { background:rgba(109,191,184,.06); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:12px 16px; margin-top:14px; }
+.insight-box ul { margin:0; padding-left:18px; }
+.insight-box li { margin:6px 0; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { border-bottom:1px solid var(--border); padding:8px 10px; text-align:center; }
+th { color:var(--muted); font-weight:600; }
+td.left, th.left { text-align:left; }
+.heat td { font-weight:700; }
+.bar-row { display:grid; grid-template-columns:1.35fr 1fr 64px; gap:10px; align-items:center; margin-bottom:10px; }
+.bar-label { font-size:13px; }
+.bar-track { height:8px; background:var(--card2); border-radius:999px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:999px; }
+.bar-val { text-align:right; color:var(--muted); font-size:12px; }
+.metric-row .bar-track { height:10px; }
+.pill-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+.pill { background:var(--card2); border:1px solid var(--border); padding:6px 10px; border-radius:999px; font-size:12px; }
+.note { color:var(--muted); font-size:12px; margin-top:8px; }
+ul.clean { margin:0; padding-left:18px; }
+ul.clean li { margin:6px 0; }
+.theme-card { background:var(--card2); border-radius:10px; padding:14px; }
+.theme-card h4 { margin:0 0 8px; font-size:14px; }
+.theme-card p { margin:0; font-size:13px; color:var(--muted); line-height:1.6; }
+.summary-strong { margin:0 0 12px; font-size:15px; line-height:1.7; color:var(--text); font-weight:700; }
+.compact-list { margin:0; padding-left:18px; color:var(--muted); font-size:12px; line-height:1.7; }
+.sample-collapse summary { list-style:none; cursor:pointer; }
+.sample-collapse summary::-webkit-details-marker { display:none; }
+.report-img { width:100%; border-radius:10px; border:1px solid var(--border); display:block; }
+.step-tag { display:inline-block; font-size:12px; color:var(--accent); border:1px solid var(--border); border-radius:999px; padding:4px 10px; margin-bottom:10px; }
+footer { margin-top:28px; color:var(--muted); font-size:12px; }
+@media (max-width:900px) { .grid4,.grid3,.grid2 { grid-template-columns:1fr; } .bar-row { grid-template-columns:1fr; } .bar-val { text-align:left; } }
+</style>
+</head>
+<body>
+<nav>
+<a href="#summary">调研摘要</a><a href="#overview">样本概览</a><a href="#allscore">整体满意度概览</a><a href="#localization">本地化体验</a><a href="#transparency">版本透明度与测试服</a><a href="#ecosystem">攻略与社区生态</a><a href="#communication">官方沟通偏好</a><a href="#actions">行动建议</a>
+</nav>
+<div class="page">
+<div class="header">
+<h1>铃兰之剑海外问卷分析报告</h1>
+<div class="sub">数据来源：英语服 / 韩服 / 日服三份海外问卷原始表；当前展示为有效样本，共 18,125 份</div>
+</div>
+
+<div class="exec-card" id="summary">
+<div class="section-title" style="margin-top:0;border:0;padding-bottom:0">【铃兰之剑】游戏运营满意度调研</div>
+<div class="grid4">
+<div><div class="kpi-val" style="color:var(--accent)">18,125</div><div class="kpi-lbl">总有效样本</div></div>
+<div><div class="kpi-val" style="color:var(--pos)">3.88 / 5</div><div class="kpi-lbl">英语服整体满意度评分</div></div>
+<div><div class="kpi-val" style="color:var(--accent)">3.50 / 5</div><div class="kpi-lbl">韩服整体满意度评分</div></div>
+<div><div class="kpi-val" style="color:var(--warn)">3.52 / 5</div><div class="kpi-lbl">日服整体满意度评分</div></div>
+</div>
+<div class="insight-box">
+<ul>
+<li><b>英语服整体满意度领先。</b> 尤其是本地化文本 满意度为 4.20，高于韩服 3.65 与日服 3.61。</li>
+<li><b>英语服、韩服、日服的共同优势都集中在视觉呈现。</b> UI 视觉排版质量在英语服、韩服、日服分别为 4.20、3.89、3.89，三服均处于高位。</li>
+<li><b>韩服与日服短板结构不同。</b> 韩服更偏文学感与术语一致性，日服更偏系统理解与战斗描述准确性。</li>
+<li><b>英语服、韩服、日服的配音评价都高于文本评价。</b> 英语服配音 / 文本分别为 4.39 / 4.20，韩服为 4.11 / 3.65，日服为 4.24 / 3.61。当前优先级更高的问题仍是文本质量与信息透明度。</li>
+<li><b>英语服、韩服、日服的测试服诉求主要反映规划感需求。</b> 测试服支持率分别为 43.39%、34.96%、26.32%；支持者中认为其有助于增强规划与留存的占比分别为 59.95%、68.57%、59.89%。</li>
+</ul>
+</div>
+</div>
+
+<div class="section" id="overview">
+<details class="sample-collapse">
+<summary class="section-title">01 · 样本概览（点击展开）</summary>
+<div class="card">
+<table>
+<thead><tr><th class="left">服务器</th><th>原始样本量</th><th>有效样本量</th><th>剔除率</th><th>全题整体均值</th><th>文本均值</th><th>配音均值</th></tr></thead>
+<tbody>
+<tr><td class="left">英语服</td><td>10,523</td><td>10,307</td><td>2.05%</td><td>3.88</td><td>4.20</td><td>4.39</td></tr>
+<tr><td class="left">韩服</td><td>3,065</td><td>2,958</td><td>3.49%</td><td>3.50</td><td>3.65</td><td>4.11</td></tr>
+<tr><td class="left">日服</td><td>4,889</td><td>4,860</td><td>0.59%</td><td>3.52</td><td>3.61</td><td>4.24</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</div>
+
+<div class="section" id="allscore">
+<div class="section-title">02 · 整体满意度概览</div>
+<div class="insight-box">
+<ul>
+<li><b>英语服整体满意度最高。</b> 全题目整体均值为 3.88，高于韩服 3.50 与日服 3.52。</li>
+<li><b>三服共同高分项集中在本地化与配音。</b> 整体翻译质量、剧情角色相关文本、UI 视觉排版和配音满意度均处于高位。</li>
+<li><b>三服共同低分项集中在前瞻直播、社区活动和客服体验。</b> 这说明当前运营体验的主要短板不在“内容有没有”，而在沟通方式、信息密度与活动体验。</li>
+</ul>
+</div>
+<div class="grid3">
+<div class="card"><div class="subsection-title">英语服 · 各维度具体评分 3.88</div><div class="bar-row metric-row"><div class="bar-label">配音满意度</div><div class="bar-track"><div class="bar-fill" style="width:87.80%;background:var(--pos)"></div></div><div class="bar-val">4.39</div></div><div class="bar-row metric-row"><div class="bar-label">角色还原度</div><div class="bar-track"><div class="bar-fill" style="width:85.80%;background:var(--pos)"></div></div><div class="bar-val">4.29</div></div><div class="bar-row metric-row"><div class="bar-label">文化背景契合度</div><div class="bar-track"><div class="bar-fill" style="width:85.40%;background:var(--pos)"></div></div><div class="bar-val">4.27</div></div><div class="bar-row metric-row"><div class="bar-label">剧情文学感</div><div class="bar-track"><div class="bar-fill" style="width:84.60%;background:var(--pos)"></div></div><div class="bar-val">4.23</div></div><div class="bar-row metric-row"><div class="bar-label">整体翻译质量</div><div class="bar-track"><div class="bar-fill" style="width:84.20%;background:var(--pos)"></div></div><div class="bar-val">4.21</div></div><div class="bar-row metric-row"><div class="bar-label">UI视觉排版质量</div><div class="bar-track"><div class="bar-fill" style="width:84.00%;background:var(--pos)"></div></div><div class="bar-val">4.20</div></div><div class="bar-row metric-row"><div class="bar-label">文本完整性</div><div class="bar-track"><div class="bar-fill" style="width:83.60%;background:var(--pos)"></div></div><div class="bar-val">4.18</div></div><div class="bar-row metric-row"><div class="bar-label">战斗文本准确性</div><div class="bar-track"><div class="bar-fill" style="width:83.00%;background:var(--pos)"></div></div><div class="bar-val">4.15</div></div><div class="bar-row metric-row"><div class="bar-label">术语一致性</div><div class="bar-track"><div class="bar-fill" style="width:82.80%;background:var(--pos)"></div></div><div class="bar-val">4.14</div></div><div class="bar-row metric-row"><div class="bar-label">系统引导可理解度</div><div class="bar-track"><div class="bar-fill" style="width:82.40%;background:var(--pos)"></div></div><div class="bar-val">4.12</div></div><div class="bar-row metric-row"><div class="bar-label">攻略内容易得性/充足性</div><div class="bar-track"><div class="bar-fill" style="width:74.20%;background:var(--pos)"></div></div><div class="bar-val">3.71</div></div><div class="bar-row metric-row"><div class="bar-label">非公告类沟通价值</div><div class="bar-track"><div class="bar-fill" style="width:73.60%;background:var(--pos)"></div></div><div class="bar-val">3.68</div></div><div class="bar-row metric-row"><div class="bar-label">日常内容质量</div><div class="bar-track"><div class="bar-fill" style="width:73.00%;background:var(--pos)"></div></div><div class="bar-val">3.65</div></div><div class="bar-row metric-row"><div class="bar-label">主动沟通频率</div><div class="bar-track"><div class="bar-fill" style="width:71.80%;background:var(--pos)"></div></div><div class="bar-val">3.59</div></div><div class="bar-row metric-row"><div class="bar-label">社区活动满意度</div><div class="bar-track"><div class="bar-fill" style="width:69.20%;background:var(--pos)"></div></div><div class="bar-val">3.46</div></div><div class="bar-row metric-row"><div class="bar-label">客服响应与质量</div><div class="bar-track"><div class="bar-fill" style="width:60.00%;background:var(--pos)"></div></div><div class="bar-val">3.00</div></div><div class="bar-row metric-row"><div class="bar-label">前瞻直播评价</div><div class="bar-track"><div class="bar-fill" style="width:54.80%;background:var(--pos)"></div></div><div class="bar-val">2.74</div></div></div>
+<div class="card"><div class="subsection-title">韩服 · 各维度具体评分 3.50</div><div class="bar-row metric-row"><div class="bar-label">配音满意度</div><div class="bar-track"><div class="bar-fill" style="width:82.20%;background:var(--accent)"></div></div><div class="bar-val">4.11</div></div><div class="bar-row metric-row"><div class="bar-label">UI视觉排版质量</div><div class="bar-track"><div class="bar-fill" style="width:77.80%;background:var(--accent)"></div></div><div class="bar-val">3.89</div></div><div class="bar-row metric-row"><div class="bar-label">文本完整性</div><div class="bar-track"><div class="bar-fill" style="width:75.40%;background:var(--accent)"></div></div><div class="bar-val">3.77</div></div><div class="bar-row metric-row"><div class="bar-label">整体翻译质量</div><div class="bar-track"><div class="bar-fill" style="width:73.80%;background:var(--accent)"></div></div><div class="bar-val">3.69</div></div><div class="bar-row metric-row"><div class="bar-label">文化背景契合度</div><div class="bar-track"><div class="bar-fill" style="width:73.60%;background:var(--accent)"></div></div><div class="bar-val">3.68</div></div><div class="bar-row metric-row"><div class="bar-label">角色还原度</div><div class="bar-track"><div class="bar-fill" style="width:73.60%;background:var(--accent)"></div></div><div class="bar-val">3.68</div></div><div class="bar-row metric-row"><div class="bar-label">系统引导可理解度</div><div class="bar-track"><div class="bar-fill" style="width:72.00%;background:var(--accent)"></div></div><div class="bar-val">3.60</div></div><div class="bar-row metric-row"><div class="bar-label">战斗文本准确性</div><div class="bar-track"><div class="bar-fill" style="width:71.80%;background:var(--accent)"></div></div><div class="bar-val">3.59</div></div><div class="bar-row metric-row"><div class="bar-label">术语一致性</div><div class="bar-track"><div class="bar-fill" style="width:70.20%;background:var(--accent)"></div></div><div class="bar-val">3.51</div></div><div class="bar-row metric-row"><div class="bar-label">攻略内容易得性/充足性</div><div class="bar-track"><div class="bar-fill" style="width:69.60%;background:var(--accent)"></div></div><div class="bar-val">3.48</div></div><div class="bar-row metric-row"><div class="bar-label">剧情文学感</div><div class="bar-track"><div class="bar-fill" style="width:68.80%;background:var(--accent)"></div></div><div class="bar-val">3.44</div></div><div class="bar-row metric-row"><div class="bar-label">主动沟通频率</div><div class="bar-track"><div class="bar-fill" style="width:68.00%;background:var(--accent)"></div></div><div class="bar-val">3.40</div></div><div class="bar-row metric-row"><div class="bar-label">日常内容质量</div><div class="bar-track"><div class="bar-fill" style="width:66.80%;background:var(--accent)"></div></div><div class="bar-val">3.34</div></div><div class="bar-row metric-row"><div class="bar-label">非公告类沟通价值</div><div class="bar-track"><div class="bar-fill" style="width:66.40%;background:var(--accent)"></div></div><div class="bar-val">3.32</div></div><div class="bar-row metric-row"><div class="bar-label">前瞻直播评价</div><div class="bar-track"><div class="bar-fill" style="width:63.20%;background:var(--accent)"></div></div><div class="bar-val">3.16</div></div><div class="bar-row metric-row"><div class="bar-label">客服响应与质量</div><div class="bar-track"><div class="bar-fill" style="width:60.80%;background:var(--accent)"></div></div><div class="bar-val">3.04</div></div><div class="bar-row metric-row"><div class="bar-label">社区活动满意度</div><div class="bar-track"><div class="bar-fill" style="width:57.40%;background:var(--accent)"></div></div><div class="bar-val">2.87</div></div></div>
+<div class="card"><div class="subsection-title">日服 · 各维度具体评分 3.52</div><div class="bar-row metric-row"><div class="bar-label">配音满意度</div><div class="bar-track"><div class="bar-fill" style="width:84.80%;background:var(--primary)"></div></div><div class="bar-val">4.24</div></div><div class="bar-row metric-row"><div class="bar-label">整体翻译质量</div><div class="bar-track"><div class="bar-fill" style="width:81.40%;background:var(--primary)"></div></div><div class="bar-val">4.07</div></div><div class="bar-row metric-row"><div class="bar-label">UI视觉排版质量</div><div class="bar-track"><div class="bar-fill" style="width:77.80%;background:var(--primary)"></div></div><div class="bar-val">3.89</div></div><div class="bar-row metric-row"><div class="bar-label">角色还原度</div><div class="bar-track"><div class="bar-fill" style="width:75.60%;background:var(--primary)"></div></div><div class="bar-val">3.78</div></div><div class="bar-row metric-row"><div class="bar-label">文化背景契合度</div><div class="bar-track"><div class="bar-fill" style="width:75.00%;background:var(--primary)"></div></div><div class="bar-val">3.75</div></div><div class="bar-row metric-row"><div class="bar-label">文本完整性</div><div class="bar-track"><div class="bar-fill" style="width:74.60%;background:var(--primary)"></div></div><div class="bar-val">3.73</div></div><div class="bar-row metric-row"><div class="bar-label">剧情文学感</div><div class="bar-track"><div class="bar-fill" style="width:72.60%;background:var(--primary)"></div></div><div class="bar-val">3.63</div></div><div class="bar-row metric-row"><div class="bar-label">主动沟通频率</div><div class="bar-track"><div class="bar-fill" style="width:69.00%;background:var(--primary)"></div></div><div class="bar-val">3.45</div></div><div class="bar-row metric-row"><div class="bar-label">战斗文本准确性</div><div class="bar-track"><div class="bar-fill" style="width:68.20%;background:var(--primary)"></div></div><div class="bar-val">3.41</div></div><div class="bar-row metric-row"><div class="bar-label">日常内容质量</div><div class="bar-track"><div class="bar-fill" style="width:68.00%;background:var(--primary)"></div></div><div class="bar-val">3.40</div></div><div class="bar-row metric-row"><div class="bar-label">非公告类沟通价值</div><div class="bar-track"><div class="bar-fill" style="width:67.80%;background:var(--primary)"></div></div><div class="bar-val">3.39</div></div><div class="bar-row metric-row"><div class="bar-label">术语一致性</div><div class="bar-track"><div class="bar-fill" style="width:67.60%;background:var(--primary)"></div></div><div class="bar-val">3.38</div></div><div class="bar-row metric-row"><div class="bar-label">攻略内容易得性/充足性</div><div class="bar-track"><div class="bar-fill" style="width:67.60%;background:var(--primary)"></div></div><div class="bar-val">3.38</div></div><div class="bar-row metric-row"><div class="bar-label">系统引导可理解度</div><div class="bar-track"><div class="bar-fill" style="width:65.60%;background:var(--primary)"></div></div><div class="bar-val">3.28</div></div><div class="bar-row metric-row"><div class="bar-label">客服响应与质量</div><div class="bar-track"><div class="bar-fill" style="width:65.40%;background:var(--primary)"></div></div><div class="bar-val">3.27</div></div><div class="bar-row metric-row"><div class="bar-label">社区活动满意度</div><div class="bar-track"><div class="bar-fill" style="width:60.20%;background:var(--primary)"></div></div><div class="bar-val">3.01</div></div><div class="bar-row metric-row"><div class="bar-label">前瞻直播评价</div><div class="bar-track"><div class="bar-fill" style="width:54.40%;background:var(--primary)"></div></div><div class="bar-val">2.72</div></div></div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="subsection-title">差异来源判断</div>
+<ul class="clean">
+<li><b>英语服整体领先，主要由本地化与配音优势拉动。</b> 英语服高分项集中在整体翻译质量、剧情角色相关文本、UI 视觉排版和配音满意度，说明其领先更多来自内容体验层的稳定优势。</li>
+<li><b>韩服整体分数被运营体验项明显拖低。</b> 社区活动满意度、前瞻直播评价、非公告类沟通价值和日常内容质量都落在相对低位，说明问题不只在本地化，也在运营触达与内容包装。</li>
+<li><b>日服的综合分虽然略高于韩服，但短板仍很集中。</b> 系统引导可理解度、社区活动满意度和前瞻直播评价仍然偏低，说明日服当前同时存在文本可理解性和运营体验两类压力。</li>
+</ul>
+</div>
+</div>
+
+<div class="section" id="localization">
+<div class="section-title">03 · 本地化体验（翻译、文本与配音）</div>
+<div class="insight-box">
+<ul>
+<li><b>韩服与日服的本地语言渗透率都接近完全本地化使用。</b> 韩服当前使用韩语界面的占比为 95.67%，日服当前使用日语界面的占比为 99.57%；英语服使用英语界面的占比为 77.36%。</li>
+<li><b>整体翻译质量仍是英语服最高，但日服的整体印象高于其细项表现。</b> 英语服、韩服、日服的整体翻译质量均值分别为 4.21、3.69、4.07。</li>
+<li><b>配音评价在三服都高于文本均值。</b> 这意味着本地化优先级仍应先放在文本质量修复，再处理语音覆盖与关键内容适配。</li>
+</ul>
+</div>
+
+<div class="grid3">
+<div class="card">
+<div class="subsection-title">英语服</div>
+<ul class="clean">
+<li>界面语言使用以 英语 为主：英语 77.36%，日语 5.68%，西班牙语 3.19%</li>
+<li>整体翻译质量均值 4.21，Top2 为 86.22%</li>
+<li>配音满意度均值 4.39，Top2 为 87.00%</li>
+</ul>
+</div>
+<div class="card">
+<div class="subsection-title">韩服</div>
+<ul class="clean">
+<li>界面语言使用高度集中在 韩语：韩语 95.67%，日语 3.48%，英语 0.27%</li>
+<li>整体翻译质量均值 3.69，Bottom2 为 9.87%</li>
+<li>配音满意度均值 4.11，Bottom2 为 6.83%</li>
+</ul>
+</div>
+<div class="card">
+<div class="subsection-title">日服</div>
+<ul class="clean">
+<li>界面语言几乎完全是 日语：日语 99.57%，简体中文 0.12%，繁体中文 0.10%</li>
+<li>整体翻译质量均值 4.07，明显高于文本 8 维均值 3.61</li>
+<li>配音满意度均值 4.24，整体接受度仍高于文本层</li>
+</ul>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+<div class="card">
+<div class="subsection-title">整体翻译质量对比</div>
+<div class="bar-row metric-row"><div class="bar-label">英语服</div><div class="bar-track"><div class="bar-fill" style="width:84.24%;background:var(--accent)"></div></div><div class="bar-val">4.21</div></div><div class="bar-row metric-row"><div class="bar-label">韩服</div><div class="bar-track"><div class="bar-fill" style="width:73.75%;background:var(--accent)"></div></div><div class="bar-val">3.69</div></div><div class="bar-row metric-row"><div class="bar-label">日服</div><div class="bar-track"><div class="bar-fill" style="width:81.36%;background:var(--accent)"></div></div><div class="bar-val">4.07</div></div>
+<div class="note">整体翻译质量来自反向编码校正后的 5 分制均值。</div>
+</div>
+<div class="card">
+<div class="subsection-title">配音满意度对比</div>
+<div class="bar-row metric-row"><div class="bar-label">英语服</div><div class="bar-track"><div class="bar-fill" style="width:87.75%;background:var(--pos)"></div></div><div class="bar-val">4.39</div></div><div class="bar-row metric-row"><div class="bar-label">韩服</div><div class="bar-track"><div class="bar-fill" style="width:82.30%;background:var(--pos)"></div></div><div class="bar-val">4.11</div></div><div class="bar-row metric-row"><div class="bar-label">日服</div><div class="bar-track"><div class="bar-fill" style="width:84.80%;background:var(--pos)"></div></div><div class="bar-val">4.24</div></div>
+<div class="note">三服配音均值都高于对应文本均值，说明声音层的接受度普遍高于文本层。</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<div class="subsection-title">文本 8 维详细诊断</div>
+<table class="heat">
+<thead><tr><th class="left">维度</th><th>英语服均值</th><th>英语服Top2</th><th>英语服Bottom2</th><th>韩服均值</th><th>韩服Top2</th><th>韩服Bottom2</th><th>日服均值</th><th>日服Top2</th><th>日服Bottom2</th></tr></thead>
+<tbody><tr><td class='left'>技能与战斗描述准确性</td><td style="color:rgb(74,148,132);font-weight:700">4.15</td><td>80.61%</td><td>4.70%</td><td style="color:rgb(166,126,102);font-weight:700">3.59</td><td>55.92%</td><td>16.33%</td><td style="color:rgb(195,119,92);font-weight:700">3.41</td><td>49.09%</td><td>17.33%</td></tr><tr><td class='left'>系统指引的可理解度</td><td style="color:rgb(79,147,130);font-weight:700">4.12</td><td>78.92%</td><td>4.58%</td><td style="color:rgb(165,126,102);font-weight:700">3.60</td><td>55.21%</td><td>15.48%</td><td style="color:rgb(217,114,85);font-weight:700">3.28</td><td>42.20%</td><td>21.42%</td></tr><tr><td class='left'>名词的一致性</td><td style="color:rgb(77,148,131);font-weight:700">4.14</td><td>79.30%</td><td>4.83%</td><td style="color:rgb(179,123,97);font-weight:700">3.51</td><td>53.04%</td><td>18.53%</td><td style="color:rgb(201,118,90);font-weight:700">3.38</td><td>44.40%</td><td>16.19%</td></tr><tr><td class='left'>剧情翻译的文学感</td><td style="color:rgb(62,152,136);font-weight:700">4.23</td><td>82.31%</td><td>3.73%</td><td style="color:rgb(191,120,94);font-weight:700">3.44</td><td>51.08%</td><td>21.70%</td><td style="color:rgb(160,128,104);font-weight:700">3.63</td><td>56.36%</td><td>9.63%</td></tr><tr><td class='left'>文化背景的契合度</td><td style="color:rgb(54,153,138);font-weight:700">4.27</td><td>83.70%</td><td>3.19%</td><td style="color:rgb(152,130,106);font-weight:700">3.68</td><td>58.99%</td><td>14.30%</td><td style="color:rgb(141,132,110);font-weight:700">3.75</td><td>61.07%</td><td>6.48%</td></tr><tr><td class='left'>角色性格的还原度</td><td style="color:rgb(51,154,139);font-weight:700">4.29</td><td>84.41%</td><td>3.05%</td><td style="color:rgb(151,130,107);font-weight:700">3.68</td><td>60.45%</td><td>14.60%</td><td style="color:rgb(135,134,112);font-weight:700">3.78</td><td>62.67%</td><td>6.42%</td></tr><tr><td class='left'>UI视觉排版质量</td><td style="color:rgb(66,150,134);font-weight:700">4.20</td><td>81.13%</td><td>3.79%</td><td style="color:rgb(118,138,118);font-weight:700">3.89</td><td>67.51%</td><td>8.25%</td><td style="color:rgb(117,138,118);font-weight:700">3.89</td><td>66.85%</td><td>5.04%</td></tr><tr><td class='left'>文本内容的完整性</td><td style="color:rgb(69,150,133);font-weight:700">4.18</td><td>80.34%</td><td>4.46%</td><td style="color:rgb(137,133,111);font-weight:700">3.77</td><td>62.61%</td><td>11.46%</td><td style="color:rgb(143,132,109);font-weight:700">3.73</td><td>60.10%</td><td>6.40%</td></tr></tbody>
+</table>
+<div class="note">Top2 表示 4 分和 5 分人群占比，反映明确认可面；Bottom2 表示 1 分和 2 分人群占比，反映明确风险面。</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<div class="subsection-title">主观题验证：文本与配音问题的具体落点</div>
+<div class="grid2">
+<div class="theme-card">
+<h4>文本侧</h4>
+<p>英语服开放题更集中在术语统一和系统说明精修；韩服集中在术语一致性与文风自然度；日服则更集中在系统说明难懂与角色语气不符。也就是说，韩服更像“文本打磨问题”，日服更像“系统可理解性问题”。</p>
+</div>
+<div class="theme-card">
+<h4>配音侧</h4>
+<p>三服配音开放题都没有形成对整体配音的普遍否定，更多是围绕本地语音覆盖、关键内容是否完整支持，以及个别角色演绎与文本一致性展开。这也支持了“先修文本、再补语音”的优先级判断。</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section" id="transparency">
+<div class="section-title">04 · 版本透明度与测试服</div>
+<div class="insight-box">
+<ul>
+<li><b>三服都存在版本节奏压力，英语服感知最强。</b> 认为当前版本节奏偏慢的占比在英语服、韩服、日服分别为 58.95%、47.06%、48.50%。</li>
+<li><b>玩家抱怨的不只是更新速度，也包括信息透明度不足。</b> 三国的主动沟通频率正向评价都低于节奏偏慢感知，说明“内容供给”和“信息供给”是两条并存问题。</li>
+<li><b>测试服诉求本质更接近规划感诉求，而不是单纯催更。</b> 支持测试服的人群中，认为其有助于增强规划与留存的占比在三服都接近或高于六成。</li>
+<li><b>现有前瞻与沟通机制还没有完全承担起透明度替代品的角色。</b> 前瞻直播评价和非公告类沟通价值整体不低，但仍不足以自然消化测试服需求。</li>
+</ul>
+</div>
+
+<div class="grid2">
+<div class="card">
+<div class="subsection-title">更新节奏体感</div>
+<div class="bar-row"><div class="bar-label">英语服：偏慢感知</div><div class="bar-track"><div class="bar-fill" style="width:58.95%;background:var(--warn)"></div></div><div class="bar-val">58.95%</div></div><div class="bar-row"><div class="bar-label">韩服：偏慢感知</div><div class="bar-track"><div class="bar-fill" style="width:47.06%;background:var(--warn)"></div></div><div class="bar-val">47.06%</div></div><div class="bar-row"><div class="bar-label">日服：偏慢感知</div><div class="bar-track"><div class="bar-fill" style="width:48.50%;background:var(--warn)"></div></div><div class="bar-val">48.50%</div></div>
+<div class="note">英语服偏慢感知最高，韩服与日服也都接近半数，说明版本供给节奏已经是明确议题。</div>
+</div>
+<div class="card">
+<div class="subsection-title">主动沟通频率</div>
+<div class="bar-row"><div class="bar-label">英语服：沟通频率正向</div><div class="bar-track"><div class="bar-fill" style="width:54.73%;background:var(--accent)"></div></div><div class="bar-val">54.73%</div></div><div class="bar-row"><div class="bar-label">韩服：沟通频率正向</div><div class="bar-track"><div class="bar-fill" style="width:45.17%;background:var(--accent)"></div></div><div class="bar-val">45.17%</div></div><div class="bar-row"><div class="bar-label">日服：沟通频率正向</div><div class="bar-track"><div class="bar-fill" style="width:46.19%;background:var(--accent)"></div></div><div class="bar-val">46.19%</div></div>
+<div class="note">当“偏慢感知”高于“沟通频率正向”时，就意味着玩家抱怨里既有版本节奏问题，也有被告知得不够的问题。</div>
+</div>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+<div class="card">
+<div class="subsection-title">测试服诉求与核心动机</div>
+<div class="bar-row"><div class="bar-label">英语服：测试服支持率</div><div class="bar-track"><div class="bar-fill" style="width:43.39%;background:var(--pos)"></div></div><div class="bar-val">43.39%</div></div><div class="bar-row"><div class="bar-label">韩服：测试服支持率</div><div class="bar-track"><div class="bar-fill" style="width:34.96%;background:var(--pos)"></div></div><div class="bar-val">34.96%</div></div><div class="bar-row"><div class="bar-label">日服：测试服支持率</div><div class="bar-track"><div class="bar-fill" style="width:26.32%;background:var(--pos)"></div></div><div class="bar-val">26.32%</div></div>
+<div class="bar-row"><div class="bar-label">英语服：支持者中看重规划与留存</div><div class="bar-track"><div class="bar-fill" style="width:59.95%;background:var(--primary)"></div></div><div class="bar-val">59.95%</div></div><div class="bar-row"><div class="bar-label">韩服：支持者中看重规划与留存</div><div class="bar-track"><div class="bar-fill" style="width:68.57%;background:var(--primary)"></div></div><div class="bar-val">68.57%</div></div><div class="bar-row"><div class="bar-label">日服：支持者中看重规划与留存</div><div class="bar-track"><div class="bar-fill" style="width:59.89%;background:var(--primary)"></div></div><div class="bar-val">59.89%</div></div>
+<div class="note">支持测试服的核心动机仍是“增强规划感”，而不是单纯要求更快更新。</div>
+</div>
+<div class="card">
+<div class="subsection-title">前瞻与沟通是否足够替代测试服</div>
+<div class="bar-row"><div class="bar-label">英语服：前瞻直播正向评价</div><div class="bar-track"><div class="bar-fill" style="width:65.96%;background:var(--primary)"></div></div><div class="bar-val">65.96%</div></div><div class="bar-row"><div class="bar-label">韩服：前瞻直播正向评价</div><div class="bar-track"><div class="bar-fill" style="width:63.62%;background:var(--primary)"></div></div><div class="bar-val">63.62%</div></div><div class="bar-row"><div class="bar-label">日服：前瞻直播正向评价</div><div class="bar-track"><div class="bar-fill" style="width:59.63%;background:var(--primary)"></div></div><div class="bar-val">59.63%</div></div>
+<div class="bar-row"><div class="bar-label">英语服：非公告类沟通价值正向</div><div class="bar-track"><div class="bar-fill" style="width:57.80%;background:var(--accent)"></div></div><div class="bar-val">57.80%</div></div><div class="bar-row"><div class="bar-label">韩服：非公告类沟通价值正向</div><div class="bar-track"><div class="bar-fill" style="width:38.13%;background:var(--accent)"></div></div><div class="bar-val">38.13%</div></div><div class="bar-row"><div class="bar-label">日服：非公告类沟通价值正向</div><div class="bar-track"><div class="bar-fill" style="width:41.23%;background:var(--accent)"></div></div><div class="bar-val">41.23%</div></div>
+<div class="note">当前前瞻和沟通内容能部分满足透明度需求，但还不足以彻底替代制度化前瞻机制。</div>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<div class="subsection-title">玩家是否感受到“反馈被采纳”</div>
+<div class="bar-row"><div class="bar-label">英语服：反馈被采纳感知正向</div><div class="bar-track"><div class="bar-fill" style="width:70.43%;background:var(--pos)"></div></div><div class="bar-val">70.43%</div></div><div class="bar-row"><div class="bar-label">韩服：反馈被采纳感知正向</div><div class="bar-track"><div class="bar-fill" style="width:76.98%;background:var(--pos)"></div></div><div class="bar-val">76.98%</div></div><div class="bar-row"><div class="bar-label">日服：反馈被采纳感知正向</div><div class="bar-track"><div class="bar-fill" style="width:68.95%;background:var(--pos)"></div></div><div class="bar-val">68.95%</div></div>
+<div class="note">韩服在反馈被采纳感知上相对更高，但这并没有自动转化为对沟通质量的充分满足，说明“被听到”和“信息够用”不是同一个问题。</div>
+</div>
+<div class="card" style="margin-top:14px">
+<div class="subsection-title">主观题验证：透明度问题主要表现为“解释不够、干货不足、反馈没有回执”</div>
+<div class="grid3">
+<div class="theme-card"><h4>英语服</h4><p>更突出的是反馈回执与后续动作说明不足，也就是“提过了，但不知道后来发生了什么”。</p></div>
+<div class="theme-card"><h4>韩服</h4><p>更突出的是沟通内容本身信息密度不够，玩家感受到“有沟通，但还不够具体”。</p></div>
+<div class="theme-card"><h4>日服</h4><p>更突出的是信息触达感和前瞻实用性不足，玩家更希望看到可直接帮助判断后续版本的信息。</p></div>
+</div>
+</div>
+</div>
+
+<div class="section" id="ecosystem">
+<div class="section-title">05 · 攻略与社区生态</div>
+<div class="insight-box">
+<ul>
+<li><b>三服的内容生产与分发路径不宜采用统一模板。</b> 英语服更适合 Discord / Facebook，韩服更集中在 Naver Cafe，日服则更适合 Facebook + X 的组合触达。</li>
+<li><b>英语服更偏角色价值判断，韩服和日服更偏实战通关。</b> 因此攻略选题、分发渠道和内容包装都应做分服设计。</li>
+</ul>
+</div>
+<div class="grid3">
+<div class="card"><div style="font-weight:700;margin-bottom:8px">英语服</div><p class="summary-strong">英语服攻略需求最集中在新角色深度测评，其次是高难关卡平民方案与长线资源规划，说明该市场更重角色价值判断与抽取决策。</p><ul class="compact-list"><li>新角色深度测评：62.45%</li><li>高难度关卡逃课/平民方案：53.16%</li><li>长线资源与卡池规划：47.37%</li></ul></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">韩服</div><p class="summary-strong">韩服需求更集中在高难关卡低配通关，其次是长线资源规划与新角色分析，说明实战型攻略优先级更高。</p><ul class="compact-list"><li>高难度关卡逃课/平民方案：66.63%</li><li>新角色深度测评：56.36%</li><li>长线资源与卡池规划：34.58%</li></ul></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">日服</div><p class="summary-strong">日服与韩服相似，优先要“能过关”的实战攻略，其次才是角色深度与长期规划内容。</p><ul class="compact-list"><li>高难度关卡逃课/平民方案：60.78%</li><li>新角色深度测评：56.87%</li><li>长线资源与卡池规划：34.34%</li></ul></div>
+</div>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><div class="subsection-title">攻略来源 Top3 · 英语服</div><div class="bar-row"><div class="bar-label">视频平台的博主投稿</div><div class="bar-track"><div class="bar-fill" style="width:56.78%;background:var(--primary)"></div></div><div class="bar-val">56.78%</div></div><div class="bar-row"><div class="bar-label">专业攻略网站/Wiki（如英文Wiki、日文攻略站、Fandom等）</div><div class="bar-track"><div class="bar-fill" style="width:32.29%;background:var(--primary)"></div></div><div class="bar-val">32.29%</div></div><div class="bar-row"><div class="bar-label">官方社区的精华区/攻略频道</div><div class="bar-track"><div class="bar-fill" style="width:29.39%;background:var(--primary)"></div></div><div class="bar-val">29.39%</div></div></div>
+<div class="card"><div class="subsection-title">攻略来源 Top3 · 韩服</div><div class="bar-row"><div class="bar-label">视频平台的博主投稿</div><div class="bar-track"><div class="bar-fill" style="width:45.37%;background:var(--primary)"></div></div><div class="bar-val">45.37%</div></div><div class="bar-row"><div class="bar-label">综合性论坛的玩家讨论贴</div><div class="bar-track"><div class="bar-fill" style="width:40.43%;background:var(--primary)"></div></div><div class="bar-val">40.43%</div></div><div class="bar-row"><div class="bar-label">官方社区的精华区/攻略频道</div><div class="bar-track"><div class="bar-fill" style="width:35.40%;background:var(--primary)"></div></div><div class="bar-val">35.40%</div></div></div>
+<div class="card"><div class="subsection-title">攻略来源 Top3 · 日服</div><div class="bar-row"><div class="bar-label">视频平台的博主投稿</div><div class="bar-track"><div class="bar-fill" style="width:52.43%;background:var(--primary)"></div></div><div class="bar-val">52.43%</div></div><div class="bar-row"><div class="bar-label">专业攻略网站/Wiki（如英文Wiki、日文攻略站、Fandom等）</div><div class="bar-track"><div class="bar-fill" style="width:48.56%;background:var(--primary)"></div></div><div class="bar-val">48.56%</div></div><div class="bar-row"><div class="bar-label">官方社区的精华区/攻略频道</div><div class="bar-track"><div class="bar-fill" style="width:34.51%;background:var(--primary)"></div></div><div class="bar-val">34.51%</div></div></div>
+</div>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><div class="subsection-title">官方社区主阵地 · 英语服</div><div class="bar-row"><div class="bar-label">Discord</div><div class="bar-track"><div class="bar-fill" style="width:53.47%;background:var(--accent)"></div></div><div class="bar-val">53.47%</div></div><div class="bar-row"><div class="bar-label">Facebook</div><div class="bar-track"><div class="bar-fill" style="width:39.36%;background:var(--accent)"></div></div><div class="bar-val">39.36%</div></div><div class="bar-row"><div class="bar-label">X</div><div class="bar-track"><div class="bar-fill" style="width:29.77%;background:var(--accent)"></div></div><div class="bar-val">29.77%</div></div></div>
+<div class="card"><div class="subsection-title">官方社区主阵地 · 韩服</div><div class="bar-row"><div class="bar-label">Naver Cafe</div><div class="bar-track"><div class="bar-fill" style="width:77.42%;background:var(--accent)"></div></div><div class="bar-val">77.42%</div></div><div class="bar-row"><div class="bar-label">X</div><div class="bar-track"><div class="bar-fill" style="width:18.63%;background:var(--accent)"></div></div><div class="bar-val">18.63%</div></div><div class="bar-row"><div class="bar-label">Discord</div><div class="bar-track"><div class="bar-fill" style="width:6.93%;background:var(--accent)"></div></div><div class="bar-val">6.93%</div></div><div class="bar-row"><div class="bar-label">Facebook</div><div class="bar-track"><div class="bar-fill" style="width:3.82%;background:var(--accent)"></div></div><div class="bar-val">3.82%</div></div></div>
+<div class="card"><div class="subsection-title">官方社区主阵地 · 日服</div><div class="bar-row"><div class="bar-label">Facebook</div><div class="bar-track"><div class="bar-fill" style="width:79.28%;background:var(--accent)"></div></div><div class="bar-val">79.28%</div></div><div class="bar-row"><div class="bar-label">X</div><div class="bar-track"><div class="bar-fill" style="width:50.19%;background:var(--accent)"></div></div><div class="bar-val">50.19%</div></div><div class="bar-row"><div class="bar-label">Discord</div><div class="bar-track"><div class="bar-fill" style="width:5.37%;background:var(--accent)"></div></div><div class="bar-val">5.37%</div></div></div>
+</div>
+</div>
+
+<div class="section" id="communication">
+<div class="section-title">06 · 官方沟通偏好</div>
+<div class="insight-box">
+<ul>
+<li><b>三服都更偏好稳定、成体系、有信息增量的正式沟通产品。</b> 开发者信、FAQ、图文/视频预热明显强于高频轻互动。</li>
+<li><b>Roadmap 是三服共同第一需求，系统优化与减负进度是第二梯队高优先级内容。</b> 这意味着官方最需要补的是“未来计划”和“痛点改进进度”。</li>
+</ul>
+</div>
+<div class="grid2">
+<div class="card">
+<div class="subsection-title">玩家更希望“怎么说”</div>
+<table>
+<thead><tr><th class="left">服务器</th><th class="left">偏好形式 Top1</th><th>占比</th><th class="left">偏好形式 Top2</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td class="left">英语服</td><td class="left">开发者信/策划日志</td><td>52.61%</td><td class="left">社区常见问题（FAQ）定期回执</td><td>46.76%</td></tr>
+<tr><td class="left">韩服</td><td class="left">开发者信/策划日志</td><td>62.61%</td><td class="left">社区常见问题（FAQ）定期回执</td><td>41.65%</td></tr>
+<tr><td class="left">日服</td><td class="left">视频/图文预热</td><td>44.18%</td><td class="left">开发者信/策划日志</td><td>42.82%</td></tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+<div class="subsection-title">玩家最希望“说什么”</div>
+<table>
+<thead><tr><th class="left">服务器</th><th class="left">内容需求 Top1</th><th>占比</th><th class="left">内容需求 Top2</th><th>占比</th></tr></thead>
+<tbody>
+<tr><td class="left">英语服</td><td class="left">版本Roadmap</td><td>66.61%</td><td class="left">系统优化与减负进度</td><td>56.48%</td></tr>
+<tr><td class="left">韩服</td><td class="left">版本Roadmap</td><td>67.82%</td><td class="left">系统优化与减负进度</td><td>51.72%</td></tr>
+<tr><td class="left">日服</td><td class="left">版本Roadmap</td><td>66.36%</td><td class="left">系统优化与减负进度</td><td>43.89%</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="section" id="actions">
+<div class="section-title">07 · 分服行动建议</div>
+<div class="grid3">
+<div class="card"><div style="font-weight:700;margin-bottom:8px">英语服</div><ul class="clean"><li>持续维持高质量文本体验，并用 Roadmap 与减负进度沟通继续强化“可规划感”。</li><li>攻略内容优先做新角色深度测评、抽取建议和长期资源规划，并优先分发到 Discord / Facebook。</li><li>沟通形式上保持开发者信、FAQ、图文 / 视频预热三条线并行，形成稳定的信息节奏。</li></ul></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">韩服</div><ul class="clean"><li>本地化优先修复剧情文学感与术语一致性，让文本从“能理解”进一步提升到“像本地作品”。</li><li>沟通重点不只是“有没有回应”，而是把回应做得更连续、更具体；开发者信和 FAQ 最适合作为主产品。</li><li>攻略内容优先押注高难关卡低配方案，并围绕 Naver Cafe 做集中分发与沉淀。</li></ul></div>
+<div class="card"><div style="font-weight:700;margin-bottom:8px">日服</div><ul class="clean"><li>本地化优先级应放在系统引导、战斗描述和可理解性改写，先解决“读懂”和“读快”的问题。</li><li>沟通内容要提升非公告类内容的实际价值，减少“看见信息、却感受不到解释深度”的情况。</li><li>触达层面以 Facebook + X 为主，搭配视频 / 图文预热，先建立更清晰的版本期待感。</li></ul></div>
+</div>
+</div>
+
+</div>
+</body>
+</html>
